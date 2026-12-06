@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Liegenschaften – Betriebskosten</title>
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <link rel="stylesheet" href="taskpane.css" />
+  </head>
+  <body>
+    <header>
+      <img src="assets/icon-64.png" alt="" width="32" height="32" />
+      <div>
+        <h1>Betriebskosten</h1>
+        <p class="sub">aus der Liegenschafts-App</p>
+      </div>
+    </header>
+
+    <div id="nooffice" class="hint" hidden>
+      Diese Seite ist das Excel-Add-in. Bitte in Excel öffnen: <a href="hilfe.html">So wird es installiert</a>.
+    </div>
+
+    <main id="main">
+      <ol class="steps">
+        <li>In der App: Liegenschaft → <b>Betriebskosten</b> → <b>Für Excel-Add-in kopieren</b>.</li>
+        <li>Hier einfügen (Strg+V bzw. ⌘V):</li>
+      </ol>
+      <textarea id="paste" rows="4" placeholder="Hier einfügen …" spellcheck="false"></textarea>
+      <div id="info" class="info" hidden></div>
+
+      <fieldset id="modes" hidden>
+        <label><input type="radio" name="mode" value="alle" checked /> Alle Blätter anlegen <span class="sub">(gleichnamige Blätter werden ersetzt)</span></label>
+        <label><input type="radio" name="mode" value="eingaben" /> Nur Blatt „Eingaben“ aktualisieren <span class="sub">(für eine Mappe, die schon mit diesem Add-in erstellt wurde; eigene Änderungen auf den anderen Blättern bleiben)</span></label>
+      </fieldset>
+
+      <button id="apply" class="primary" disabled>In Arbeitsmappe übernehmen</button>
+      <div id="status" class="status" role="status"></div>
+      <p class="sub foot">Die Daten bleiben auf deinem Rechner; das Add-in sendet nichts ins Internet. <a href="hilfe.html" target="_blank">Hilfe</a></p>
+    </main>
+    <script src="taskpane.js"></script>
+  </body>
+</html>

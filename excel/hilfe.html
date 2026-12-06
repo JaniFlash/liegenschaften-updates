@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Excel-Add-in installieren – Liegenschaften</title>
+    <link rel="stylesheet" href="taskpane.css" />
+    <style>body { max-width: 760px; margin: 0 auto; padding: 24px; font-size: 15px; line-height: 1.5 } h2 { margin-top: 28px } code { background: #f1f2f6; padding: 1px 5px; border-radius: 4px }</style>
+  </head>
+  <body>
+    <h1>Excel-Add-in „Liegenschaften – Betriebskosten“</h1>
+    <p>Das Add-in übernimmt die Betriebs- und Heizkostenabrechnung aus der Liegenschafts-App in eine Excel-Arbeitsmappe: Eingaben, Berechnung, CO2-Aufteilung, Anlage Heizkosten und den Brief je Wohnung, mit allen Formeln.</p>
+    <p><a href="manifest.xml" download>manifest.xml herunterladen</a> – diese Datei braucht Excel zum Installieren.</p>
+
+    <h2>Excel im Browser (am einfachsten)</h2>
+    <ol>
+      <li>Auf <a href="https://www.office.com" target="_blank">office.com</a> eine Arbeitsmappe öffnen.</li>
+      <li><b>Start</b> → <b>Add-Ins</b> → <b>Weitere Einstellungen</b> (bzw. „Weitere Add-Ins“) → <b>Mein Add-In hochladen</b>.</li>
+      <li><code>manifest.xml</code> auswählen → <b>Hochladen</b>. Im Menüband erscheint unter <b>Start</b> die Gruppe „Liegenschaften“.</li>
+    </ol>
+    <p class="sub">Excel im Browser merkt sich das Add-in im Browser. Nach dem Löschen des Browser-Verlaufs einfach wieder hochladen.</p>
+
+    <h2>Excel auf dem Mac</h2>
+    <ol>
+      <li>Excel schließen.</li>
+      <li>Im Finder <b>Gehe zu → Gehe zum Ordner …</b> und <code>~/Library/Containers/com.microsoft.Excel/Data/Documents/wef</code> eingeben (Ordner <code>wef</code> notfalls anlegen).</li>
+      <li><code>manifest.xml</code> in diesen Ordner kopieren.</li>
+      <li>Excel öffnen → <b>Start</b> → <b>Add-Ins</b> → unter „Entwickler-Add-Ins“ „Liegenschaften – Betriebskosten“ wählen.</li>
+    </ol>
+
+    <h2>Excel unter Windows</h2>
+    <ol>
+      <li>Einen Ordner anlegen, z. B. <code>C:\Excel-Add-ins</code>, und <code>manifest.xml</code> hineinlegen.</li>
+      <li>Rechtsklick auf den Ordner → <b>Eigenschaften</b> → <b>Freigabe</b> → <b>Freigeben…</b> → sich selbst hinzufügen → <b>Freigeben</b>. Den angezeigten Netzwerkpfad (z. B. <code>\\RECHNER\Excel-Add-ins</code>) kopieren.</li>
+      <li>In Excel: <b>Datei → Optionen → Trust Center → Einstellungen für das Trust Center → Vertrauenswürdige Add-In-Kataloge</b>: den Netzwerkpfad als <b>Katalog-URL</b> eintragen, <b>Katalog hinzufügen</b>, Haken bei <b>Im Menü anzeigen</b>, OK, Excel neu starten.</li>
+      <li><b>Start → Add-Ins → Weitere Add-Ins → Freigegebener Ordner</b> → „Liegenschaften – Betriebskosten“ → <b>Hinzufügen</b>.</li>
+    </ol>
+
+    <h2>Benutzen</h2>
+    <ol>
+      <li>In der App: Liegenschaft → <b>Betriebskosten</b> → Jahr wählen → <b>Für Excel-Add-in kopieren</b>.</li>
+      <li>In Excel: <b>Start → Betriebskosten</b>, in das Feld einfügen, <b>In Arbeitsmappe übernehmen</b>.</li>
+      <li>„Nur Blatt Eingaben aktualisieren“ ist für eine Mappe gedacht, die schon mit dem Add-in erstellt wurde: Eigene Änderungen auf den anderen Blättern bleiben, die Werte kommen neu aus der App.</li>
+    </ol>
+    <p class="sub">Datenschutz: Die Abrechnung wird nur über die Zwischenablage übergeben. Das Add-in lädt lediglich Microsofts office.js und sendet keine Daten.</p>
+  </body>
+</html>
